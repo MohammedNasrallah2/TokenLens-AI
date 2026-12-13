@@ -1,0 +1,10 @@
+{
+  "members": {
+    "expanded_xgboost_semantic.joblib": 0.7584781965679255,
+    "expanded_catboost_semantic.joblib": 0.0,
+    "expanded_ridge_char_ngrams.joblib": 0.24152180343207452
+  },
+  "method": "OOF MAE optimization",
+  "weight_fit_seconds": 23.440649799988023,
+  "oof_mae": 168.11011548742968
+}

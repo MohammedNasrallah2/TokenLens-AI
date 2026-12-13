@@ -1,0 +1,36 @@
+{
+  "stage": "expanded",
+  "candidate": "catboost_semantic",
+  "train_rows": 19998,
+  "groups": 1644,
+  "configuration_results": [
+    {
+      "parameters": {
+        "depth": 5,
+        "l2_leaf_reg": 14
+      },
+      "oof_mae": 178.62530081590938,
+      "iterations": 280
+    }
+  ],
+  "parameters": {
+    "depth": 5,
+    "l2_leaf_reg": 14
+  },
+  "iterations": 280,
+  "oof_mae": 178.62530081590938,
+  "cv_seconds": 56.75645840000652,
+  "fit_seconds": 21.6252431999892,
+  "artifact": "expanded_catboost_semantic.joblib",
+  "artifact_sha256": "aacc3a9fd43c3c45cf3515a3815800991e4f51c12263d114c6b88bc0888e186b",
+  "data_key": "85fa6ef0b149749c2ac373de58b4e7b1a09218106cb6dd359760fd3877b01b31",
+  "train_mae": 109.92554312003824,
+  "train_rmse": 167.7867360958425,
+  "train_r2": 0.7236473871934914,
+  "train_median_ae": 77.07025875636855,
+  "validation_mae": 174.51041744462813,
+  "validation_rmse": 256.29239352415277,
+  "validation_r2": 0.3592965869401056,
+  "validation_median_ae": 124.59939561804862,
+  "validation_predict_ms": 41.676799999549985
+}

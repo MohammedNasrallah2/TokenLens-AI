@@ -1,0 +1,9 @@
+{
+  "model": "random_forest",
+  "artifact": "random_forest.joblib",
+  "sha256": "322f84854dddd40ee7795983fae62920da3095d4b07bc19c3566e13709281aa5",
+  "selection_partition": "validation",
+  "selection_metric": "mae",
+  "validation_mae": 180.28169333188808,
+  "frozen_before_test_acquisition": true
+}

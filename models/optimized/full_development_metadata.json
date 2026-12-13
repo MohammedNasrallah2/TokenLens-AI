@@ -1,0 +1,330 @@
+{
+  "selection": "xgboost_tfidf",
+  "selection_rule": "Lowest fixed development validation MAE among four optimized candidates",
+  "frozen_before_fresh_holdout": true,
+  "seed": 42,
+  "revision": "92db54f9a0227857b233f903929179e2f40b453e",
+  "source_rows": 97825,
+  "source_load_seconds": 0.4606472000014037,
+  "expanded_train_rows": 83190,
+  "expanded_prompt_groups": 6834,
+  "validation_rows": 1999,
+  "cv_rows": 11998,
+  "cv_groups": 991,
+  "cv_fold_score_rows": [
+    4050,
+    3967,
+    3981
+  ],
+  "training_exclusions": {
+    "invalid": 0,
+    "duplicate": 0,
+    "validation_overlap": 14635
+  },
+  "workers": 2,
+  "vocabulary_cap": 96,
+  "min_fresh_prompt_groups": 100,
+  "feature_columns": [
+    "model",
+    "input_size",
+    "temp",
+    "top_k",
+    "top_p",
+    "character_count",
+    "word_count",
+    "line_count",
+    "sentence_count",
+    "average_word_length",
+    "digit_ratio",
+    "punctuation_ratio",
+    "question_mark_count",
+    "code_indicators",
+    "detail_indicators",
+    "brevity_indicators",
+    "explicit_length_request_indicators"
+  ],
+  "dependencies": {
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "threadpoolctl": "3.8.0"
+  },
+  "development_seconds": 796.0920726999902,
+  "models": {
+    "random_forest_structured": {
+      "parameters": {
+        "max_depth": 12,
+        "max_features": 0.85,
+        "min_samples_leaf": 4,
+        "min_samples_split": 10,
+        "n_estimators": 80
+      },
+      "search": [
+        {
+          "parameters": {
+            "n_estimators": 80,
+            "max_depth": 12,
+            "min_samples_split": 10,
+            "min_samples_leaf": 4,
+            "max_features": 0.85
+          },
+          "mean_mae": 186.3040648472917,
+          "fold_mae_sd": 10.144174936857555
+        },
+        {
+          "parameters": {
+            "n_estimators": 100,
+            "max_depth": 16,
+            "min_samples_split": 2,
+            "min_samples_leaf": 3,
+            "max_features": 0.8
+          },
+          "mean_mae": 187.93210926159327,
+          "fold_mae_sd": 9.8386620240855
+        },
+        {
+          "parameters": {
+            "n_estimators": 120,
+            "max_depth": 20,
+            "min_samples_split": 6,
+            "min_samples_leaf": 2,
+            "max_features": 0.65
+          },
+          "mean_mae": 187.1769725151194,
+          "fold_mae_sd": 10.515262340002872
+        },
+        {
+          "parameters": {
+            "n_estimators": 140,
+            "max_depth": 24,
+            "min_samples_split": 4,
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "mean_mae": 190.8869935430506,
+          "fold_mae_sd": 9.331591101097402
+        }
+      ],
+      "feature_mode": "structured",
+      "family": "random_forest",
+      "artifact": "random_forest_structured.joblib",
+      "sha256": "56abef97746b6c9d4c6752d9c5071dc8ddc9ace0ccbc4d318aff44d11910c8a9",
+      "vocabulary_size": 0
+    },
+    "random_forest_tfidf": {
+      "parameters": {
+        "max_depth": 20,
+        "max_features": 0.65,
+        "min_samples_leaf": 2,
+        "min_samples_split": 6,
+        "n_estimators": 120
+      },
+      "search": [
+        {
+          "parameters": {
+            "n_estimators": 80,
+            "max_depth": 12,
+            "min_samples_split": 10,
+            "min_samples_leaf": 4,
+            "max_features": 0.85
+          },
+          "mean_mae": 190.75744393707382,
+          "fold_mae_sd": 11.299401078061774
+        },
+        {
+          "parameters": {
+            "n_estimators": 100,
+            "max_depth": 16,
+            "min_samples_split": 2,
+            "min_samples_leaf": 3,
+            "max_features": 0.8
+          },
+          "mean_mae": 184.01073329669293,
+          "fold_mae_sd": 11.173328332641589
+        },
+        {
+          "parameters": {
+            "n_estimators": 120,
+            "max_depth": 20,
+            "min_samples_split": 6,
+            "min_samples_leaf": 2,
+            "max_features": 0.65
+          },
+          "mean_mae": 178.88083014509303,
+          "fold_mae_sd": 10.409156363570416
+        },
+        {
+          "parameters": {
+            "n_estimators": 140,
+            "max_depth": 24,
+            "min_samples_split": 4,
+            "min_samples_leaf": 1,
+            "max_features": 1.0
+          },
+          "mean_mae": 179.69532788429174,
+          "fold_mae_sd": 10.278906900464419
+        }
+      ],
+      "feature_mode": "tfidf",
+      "family": "random_forest",
+      "artifact": "random_forest_tfidf.joblib",
+      "sha256": "9aff0246475dd12d6ffd3ce03d81c83f5d6e621419afaafde9ae4fe5e50f5070",
+      "vocabulary_size": 96
+    },
+    "xgboost_structured": {
+      "parameters": {
+        "colsample_bytree": 0.85,
+        "learning_rate": 0.06,
+        "max_depth": 5,
+        "min_child_weight": 8,
+        "n_estimators": 150,
+        "reg_alpha": 0.1,
+        "reg_lambda": 4,
+        "subsample": 0.85
+      },
+      "search": [
+        {
+          "parameters": {
+            "n_estimators": 150,
+            "max_depth": 5,
+            "learning_rate": 0.06,
+            "min_child_weight": 8,
+            "subsample": 0.85,
+            "colsample_bytree": 0.85,
+            "reg_alpha": 0.1,
+            "reg_lambda": 4
+          },
+          "mean_mae": 185.82667297843182,
+          "fold_mae_sd": 9.649462279812932
+        },
+        {
+          "parameters": {
+            "n_estimators": 180,
+            "max_depth": 6,
+            "learning_rate": 0.04,
+            "min_child_weight": 1,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_alpha": 0,
+            "reg_lambda": 1
+          },
+          "mean_mae": 187.89593091176732,
+          "fold_mae_sd": 10.0129320260405
+        },
+        {
+          "parameters": {
+            "n_estimators": 210,
+            "max_depth": 7,
+            "learning_rate": 0.05,
+            "min_child_weight": 4,
+            "subsample": 0.9,
+            "colsample_bytree": 0.75,
+            "reg_alpha": 0.25,
+            "reg_lambda": 6
+          },
+          "mean_mae": 188.01968405873086,
+          "fold_mae_sd": 10.37979996979269
+        },
+        {
+          "parameters": {
+            "n_estimators": 240,
+            "max_depth": 8,
+            "learning_rate": 0.07,
+            "min_child_weight": 2,
+            "subsample": 0.95,
+            "colsample_bytree": 0.95,
+            "reg_alpha": 0.5,
+            "reg_lambda": 10
+          },
+          "mean_mae": 191.27893279387328,
+          "fold_mae_sd": 9.11743947777885
+        }
+      ],
+      "feature_mode": "structured",
+      "family": "xgboost",
+      "artifact": "xgboost_structured.joblib",
+      "sha256": "e57f734da4f9dc271a62700bbbd6e41624bffb85973af8c4794a625b2bdfd332",
+      "vocabulary_size": 0
+    },
+    "xgboost_tfidf": {
+      "parameters": {
+        "colsample_bytree": 0.95,
+        "learning_rate": 0.07,
+        "max_depth": 8,
+        "min_child_weight": 2,
+        "n_estimators": 240,
+        "reg_alpha": 0.5,
+        "reg_lambda": 10,
+        "subsample": 0.95
+      },
+      "search": [
+        {
+          "parameters": {
+            "n_estimators": 150,
+            "max_depth": 5,
+            "learning_rate": 0.06,
+            "min_child_weight": 8,
+            "subsample": 0.85,
+            "colsample_bytree": 0.85,
+            "reg_alpha": 0.1,
+            "reg_lambda": 4
+          },
+          "mean_mae": 183.82936732298984,
+          "fold_mae_sd": 9.303166327526172
+        },
+        {
+          "parameters": {
+            "n_estimators": 180,
+            "max_depth": 6,
+            "learning_rate": 0.04,
+            "min_child_weight": 1,
+            "subsample": 0.85,
+            "colsample_bytree": 0.9,
+            "reg_alpha": 0,
+            "reg_lambda": 1
+          },
+          "mean_mae": 183.490708390362,
+          "fold_mae_sd": 7.928369793662258
+        },
+        {
+          "parameters": {
+            "n_estimators": 210,
+            "max_depth": 7,
+            "learning_rate": 0.05,
+            "min_child_weight": 4,
+            "subsample": 0.9,
+            "colsample_bytree": 0.75,
+            "reg_alpha": 0.25,
+            "reg_lambda": 6
+          },
+          "mean_mae": 177.0964805709785,
+          "fold_mae_sd": 7.448927097299662
+        },
+        {
+          "parameters": {
+            "n_estimators": 240,
+            "max_depth": 8,
+            "learning_rate": 0.07,
+            "min_child_weight": 2,
+            "subsample": 0.95,
+            "colsample_bytree": 0.95,
+            "reg_alpha": 0.5,
+            "reg_lambda": 10
+          },
+          "mean_mae": 175.47538346501813,
+          "fold_mae_sd": 7.17531962198872
+        }
+      ],
+      "feature_mode": "tfidf",
+      "family": "xgboost",
+      "artifact": "xgboost_tfidf.joblib",
+      "sha256": "950dac6bcbcc7faeef7c43def91c54875f06f5ff0678a7469c465595dbe016a2",
+      "vocabulary_size": 96
+    }
+  }
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <defs>
+    <linearGradient id="lens-gradient" x1="23" y1="18" x2="103" y2="106" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#84DDFF"/>
+      <stop offset=".51" stop-color="#829EFF"/>
+      <stop offset="1" stop-color="#BE8CFF"/>
+    </linearGradient>
+    <radialGradient id="lens-glass" cx=".38" cy=".25" r=".85">
+      <stop stop-color="#243E71"/>
+      <stop offset="1" stop-color="#111A37"/>
+    </radialGradient>
+  </defs>
+  <path d="m79 79 23 23" stroke="#28345E" stroke-width="13" stroke-linecap="round"/>
+  <path d="m79 79 23 23" stroke="url(#lens-gradient)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="54" cy="53" r="36" fill="url(#lens-glass)" stroke="url(#lens-gradient)" stroke-width="3"/>
+  <circle cx="54" cy="53" r="29" stroke="#8CB3FF" stroke-opacity=".2"/>
+  <path d="M34 65h39M37 65V42" stroke="#8CB3FF" stroke-opacity=".35" stroke-linecap="round"/>
+  <path d="m38 61 11-11 10 5 13-15" stroke="#A4DFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="45" y="46" width="8" height="8" rx="2" fill="#8CAEFF"/>
+  <rect x="55.5" y="51.5" width="7" height="7" rx="2" fill="#AA9DFF"/>
+  <rect x="68" y="36" width="8" height="8" rx="2" fill="#BEEAFF"/>
+</svg>

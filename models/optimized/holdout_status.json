@@ -1,0 +1,11 @@
+{
+  "status": "insufficient",
+  "official_test_rows": 14120,
+  "invalid": 0,
+  "duplicate": 0,
+  "quarantined_rows": 13985,
+  "previous_sample_id_matches": 5000,
+  "eligible_rows": 135,
+  "prompt_groups": 22,
+  "wall_seconds": 31.206324300001143
+}

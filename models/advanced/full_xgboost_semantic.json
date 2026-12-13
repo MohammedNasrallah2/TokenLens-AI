@@ -1,0 +1,28 @@
+{
+  "stage": "full",
+  "candidate": "xgboost_semantic",
+  "train_rows": 83190,
+  "groups": 6834,
+  "configuration_results": [],
+  "parameters": {
+    "max_depth": 6,
+    "min_child_weight": 10,
+    "reg_lambda": 18
+  },
+  "iterations": null,
+  "oof_mae": null,
+  "cv_seconds": 0.0,
+  "fit_seconds": 17.219152999998187,
+  "artifact": "full_xgboost_semantic.joblib",
+  "artifact_sha256": "664528664c67df09a8fc4edf14753721cd6f3392f6fab1475fe72ba5501efa7a",
+  "data_key": "91b60bb4ea25c6fed9a82552a8bc4b732eec49769a464c9c9605758e24b4a499",
+  "train_mae": 108.1214261116977,
+  "train_rmse": 167.35947177016251,
+  "train_r2": 0.7334565759230924,
+  "train_median_ae": 77.37124633789062,
+  "validation_mae": 159.14540664885308,
+  "validation_rmse": 241.6280490262702,
+  "validation_r2": 0.4305176111914114,
+  "validation_median_ae": 108.07856750488281,
+  "validation_predict_ms": 82.04799999657553
+}

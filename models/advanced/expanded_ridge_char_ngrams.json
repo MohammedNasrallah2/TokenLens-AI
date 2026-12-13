@@ -1,0 +1,34 @@
+{
+  "stage": "expanded",
+  "candidate": "ridge_char_ngrams",
+  "train_rows": 19998,
+  "groups": 1644,
+  "configuration_results": [
+    {
+      "parameters": {
+        "alpha": 2
+      },
+      "oof_mae": 191.6823005937349,
+      "iterations": null
+    }
+  ],
+  "parameters": {
+    "alpha": 2
+  },
+  "iterations": null,
+  "oof_mae": 191.6823005937349,
+  "cv_seconds": 76.12970360000327,
+  "fit_seconds": 27.62144149999949,
+  "artifact": "expanded_ridge_char_ngrams.joblib",
+  "artifact_sha256": "cbd9e636f903fecb83ec1a74a120b7a7a145754925f14d1223a003793b68d95d",
+  "data_key": "85fa6ef0b149749c2ac373de58b4e7b1a09218106cb6dd359760fd3877b01b31",
+  "train_mae": 128.14025845917018,
+  "train_rmse": 196.4052704324925,
+  "train_r2": 0.6213354940587597,
+  "train_median_ae": 87.16049937619417,
+  "validation_mae": 196.02091538549217,
+  "validation_rmse": 279.5785328705054,
+  "validation_r2": 0.23758181474002926,
+  "validation_median_ae": 142.54773056729647,
+  "validation_predict_ms": 2216.4462999935495
+}

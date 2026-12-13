@@ -1,0 +1,72 @@
+.workspace-header h1 {
+    padding: 0;
+    font-size: clamp(2.6rem, 8vw, 4.5rem);
+    letter-spacing: -.055em;
+    line-height: 1.1;
+}
+
+.workspace-header {
+    padding-bottom: .65rem;
+    border-bottom: 1px solid #a2b4ff38;
+}
+
+.workspace-header .subtitle {
+    padding-bottom: .45rem;
+    max-width: 42rem;
+    line-height: 1.55;
+}
+
+:is(.st-key-forecast_home, .st-key-forecast_analytics,
+    .st-key-analytics_home, .st-key-analytics_forecast) button {
+    min-height: 2.65rem;
+    border-color: #9aaefa52;
+    background: #141e36;
+}
+
+:is(.st-key-forecast_input, .st-key-generation_panel, .st-key-response_panel, .st-key-live_pilot_summary) {
+    background: #111b32a8;
+    border-radius: .9rem;
+}
+
+[data-testid="stMetric"] {
+    height: 100%;
+    background: linear-gradient(135deg, #192644, #151930);
+    border-color: #a2b4ff38;
+    border-radius: .9rem;
+}
+
+[data-testid="stColumn"], [data-testid="stMetric"] {
+    min-width: 0;
+}
+
+[data-testid="stMetricLabel"] p {
+    white-space: normal;
+}
+
+[data-testid="stMetricValue"] > div {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: clamp(1.05rem, 2.5vw, 1.65rem);
+}
+
+.st-key-response_panel [data-testid="stHtml"] {
+    overflow-wrap: anywhere;
+    line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+    [data-testid="stHorizontalBlock"] {
+        flex-wrap: wrap;
+    }
+
+    [data-testid="stColumn"] {
+        flex: 1 1 min(100%, 10rem);
+        min-width: 0;
+    }
+}
+
+@media (max-width: 420px) {
+    [data-testid="stColumn"] {
+        flex-basis: 100%;
+    }
+}

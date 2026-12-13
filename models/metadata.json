@@ -1,0 +1,327 @@
+{
+  "seed": 42,
+  "target": "output_mean",
+  "python": "3.14.3",
+  "dependencies": {
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "threadpoolctl": "3.8.0"
+  },
+  "partition_sizes": {
+    "train": 8001,
+    "validation": 1999
+  },
+  "training_prompt_groups": 4591,
+  "cv_fold_validation_rows": [
+    2693,
+    2653,
+    2655
+  ],
+  "supported_models": [
+    "Qwen--Qwen2.5-14B-Instruct",
+    "Qwen--Qwen2.5-32B-Instruct",
+    "Qwen--Qwen2.5-7B-Instruct-1M",
+    "google--gemma-3-12b-it",
+    "google--gemma-3-4b-it",
+    "meta-llama--Llama-3.1-8B-Instruct",
+    "meta-llama--Llama-3.2-1B-Instruct",
+    "meta-llama--Llama-3.2-3B-Instruct",
+    "meta-llama--Llama-3.3-70B-Instruct",
+    "microsoft--Phi-4-mini-instruct",
+    "mistralai--Ministral-8B-Instruct-2410",
+    "mistralai--Mistral-7B-Instruct-v0.3",
+    "mistralai--Mixtral-8x7B-Instruct-v0.1"
+  ],
+  "feature_schema": {
+    "model": "string",
+    "input_size": "int64",
+    "temp": "double",
+    "top_k": "int64",
+    "top_p": "double",
+    "character_count": "int64",
+    "word_count": "int64",
+    "line_count": "int64",
+    "sentence_count": "int64",
+    "average_word_length": "double",
+    "digit_ratio": "double",
+    "punctuation_ratio": "double",
+    "question_mark_count": "int64",
+    "code_indicators": "int64",
+    "detail_indicators": "int64",
+    "brevity_indicators": "int64",
+    "explicit_length_request_indicators": "int64"
+  },
+  "prediction_rule": "Reject nonfinite predictions, clip below zero, retain fractional counts.",
+  "models": {
+    "dummy": {
+      "artifact": "dummy.joblib",
+      "input_columns": [
+        "input_size"
+      ],
+      "parameter_grid": {},
+      "regressor_parameters": {
+        "constant": null,
+        "quantile": null,
+        "strategy": "mean"
+      },
+      "selected_hyperparameters": {},
+      "cv_mae": null,
+      "cv_seconds": 0.0,
+      "fit_seconds": 0.17671539999719243
+    },
+    "simple_linear": {
+      "artifact": "simple_linear.joblib",
+      "input_columns": [
+        "input_size"
+      ],
+      "parameter_grid": {},
+      "regressor_parameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "n_jobs": null,
+        "positive": false,
+        "tol": 1e-06
+      },
+      "selected_hyperparameters": {},
+      "cv_mae": null,
+      "cv_seconds": 0.0,
+      "fit_seconds": 0.006258900000830181
+    },
+    "multiple_linear": {
+      "artifact": "multiple_linear.joblib",
+      "input_columns": [
+        "model",
+        "input_size",
+        "temp",
+        "top_k",
+        "top_p",
+        "character_count",
+        "word_count",
+        "line_count",
+        "sentence_count",
+        "average_word_length",
+        "digit_ratio",
+        "punctuation_ratio",
+        "question_mark_count",
+        "code_indicators",
+        "detail_indicators",
+        "brevity_indicators",
+        "explicit_length_request_indicators"
+      ],
+      "parameter_grid": {},
+      "regressor_parameters": {
+        "copy_X": true,
+        "fit_intercept": true,
+        "n_jobs": null,
+        "positive": false,
+        "tol": 1e-06
+      },
+      "selected_hyperparameters": {},
+      "cv_mae": null,
+      "cv_seconds": 0.0,
+      "fit_seconds": 0.03913479999755509
+    },
+    "decision_tree": {
+      "artifact": "decision_tree.joblib",
+      "input_columns": [
+        "model",
+        "input_size",
+        "temp",
+        "top_k",
+        "top_p",
+        "character_count",
+        "word_count",
+        "line_count",
+        "sentence_count",
+        "average_word_length",
+        "digit_ratio",
+        "punctuation_ratio",
+        "question_mark_count",
+        "code_indicators",
+        "detail_indicators",
+        "brevity_indicators",
+        "explicit_length_request_indicators"
+      ],
+      "parameter_grid": {
+        "max_depth": [
+          5,
+          10
+        ],
+        "min_samples_leaf": [
+          5,
+          20
+        ]
+      },
+      "regressor_parameters": {
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 10,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 20,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "selected_hyperparameters": {
+        "max_depth": 10,
+        "min_samples_leaf": 20
+      },
+      "cv_mae": 188.74495917211573,
+      "cv_seconds": 0.536149799998384,
+      "fit_seconds": 0.04756220000854228
+    },
+    "random_forest": {
+      "artifact": "random_forest.joblib",
+      "input_columns": [
+        "model",
+        "input_size",
+        "temp",
+        "top_k",
+        "top_p",
+        "character_count",
+        "word_count",
+        "line_count",
+        "sentence_count",
+        "average_word_length",
+        "digit_ratio",
+        "punctuation_ratio",
+        "question_mark_count",
+        "code_indicators",
+        "detail_indicators",
+        "brevity_indicators",
+        "explicit_length_request_indicators"
+      ],
+      "parameter_grid": {
+        "max_depth": [
+          8,
+          16
+        ],
+        "min_samples_leaf": [
+          3,
+          12
+        ]
+      },
+      "regressor_parameters": {
+        "bootstrap": true,
+        "categorical_features": null,
+        "ccp_alpha": 0.0,
+        "criterion": "squared_error",
+        "max_depth": 16,
+        "max_features": 0.8,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 3,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": 2,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "selected_hyperparameters": {
+        "max_depth": 16,
+        "min_samples_leaf": 3
+      },
+      "cv_mae": 176.30515365705483,
+      "cv_seconds": 9.869505499998922,
+      "fit_seconds": 1.5239998000033665
+    },
+    "xgboost": {
+      "artifact": "xgboost.joblib",
+      "input_columns": [
+        "model",
+        "input_size",
+        "temp",
+        "top_k",
+        "top_p",
+        "character_count",
+        "word_count",
+        "line_count",
+        "sentence_count",
+        "average_word_length",
+        "digit_ratio",
+        "punctuation_ratio",
+        "question_mark_count",
+        "code_indicators",
+        "detail_indicators",
+        "brevity_indicators",
+        "explicit_length_request_indicators"
+      ],
+      "parameter_grid": {
+        "max_depth": [
+          3,
+          6
+        ],
+        "learning_rate": [
+          0.04,
+          0.09
+        ]
+      },
+      "regressor_parameters": {
+        "objective": "reg:squarederror",
+        "base_score": null,
+        "booster": null,
+        "callbacks": null,
+        "colsample_bylevel": null,
+        "colsample_bynode": null,
+        "colsample_bytree": 0.9,
+        "device": null,
+        "early_stopping_rounds": null,
+        "enable_categorical": true,
+        "eval_metric": null,
+        "feature_types": null,
+        "feature_weights": null,
+        "gamma": null,
+        "grow_policy": null,
+        "importance_type": null,
+        "interaction_constraints": null,
+        "learning_rate": 0.04,
+        "max_bin": null,
+        "max_cat_threshold": null,
+        "max_cat_to_onehot": null,
+        "max_delta_step": null,
+        "max_depth": 6,
+        "max_leaves": null,
+        "min_child_weight": null,
+        "missing": "NaN",
+        "monotone_constraints": null,
+        "multi_strategy": null,
+        "n_estimators": 180,
+        "n_jobs": 2,
+        "num_parallel_tree": null,
+        "random_state": 42,
+        "reg_alpha": null,
+        "reg_lambda": null,
+        "sampling_method": null,
+        "scale_pos_weight": null,
+        "subsample": 0.85,
+        "tree_method": "hist",
+        "validate_parameters": null,
+        "verbosity": null
+      },
+      "selected_hyperparameters": {
+        "learning_rate": 0.04,
+        "max_depth": 6
+      },
+      "cv_mae": 177.6736188088946,
+      "cv_seconds": 8.28835310001159,
+      "fit_seconds": 0.8499456999998074
+    }
+  },
+  "provisional_best": "random_forest"
+}

@@ -1,0 +1,74 @@
+{
+  "selection": {
+    "candidate": "phase06b_xgboost_tfidf",
+    "stage": "reference",
+    "mae": 156.28650658641513,
+    "artifact": "../optimized/xgboost_tfidf.joblib"
+  },
+  "best_advanced": {
+    "candidate": "xgboost_semantic",
+    "stage": "full",
+    "mae": 159.14540664885308
+  },
+  "seed": 42,
+  "folds": 3,
+  "encoding_id": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:fp32:head-256:mean-l2:v1",
+  "benchmark": {
+    "prompts": 64,
+    "seconds": 2.175631499994779,
+    "prompts_per_second": 29.4167463562435,
+    "truncated": 12
+  },
+  "embedding_runs": {
+    "validation": {
+      "unique_prompts": 1165,
+      "computed_prompts": 1165,
+      "truncated_unique_prompts": 308,
+      "seconds": 48.08061099999759
+    },
+    "pilot": {
+      "unique_prompts": 407,
+      "computed_prompts": 407,
+      "truncated_unique_prompts": 112,
+      "seconds": 22.902934899990214
+    },
+    "expanded": {
+      "unique_prompts": 1644,
+      "computed_prompts": 1237,
+      "truncated_unique_prompts": 448,
+      "seconds": 54.10986029999913
+    },
+    "full": {
+      "unique_prompts": 6834,
+      "computed_prompts": 5190,
+      "truncated_unique_prompts": 1958,
+      "seconds": 233.7051489000005
+    }
+  },
+  "ensemble": {
+    "members": {
+      "expanded_xgboost_semantic.joblib": 0.7584781965679255,
+      "expanded_catboost_semantic.joblib": 0.0,
+      "expanded_ridge_char_ngrams.joblib": 0.24152180343207452
+    },
+    "method": "OOF MAE optimization",
+    "weight_fit_seconds": 23.440649799988023,
+    "oof_mae": 168.11011548742968
+  },
+  "skipped": [
+    "No expanded fit for ridge_unigrams: outside the three highest-ranked eligible pilots.",
+    "No expanded fit for ridge_word_bigrams: outside the three highest-ranked eligible pilots.",
+    "No expanded fit for catboost_structured: outside the three highest-ranked eligible pilots.",
+    "Full-size fits for the other candidates were outside the one-finalist budget."
+  ],
+  "experiment_seconds": 929.6867663000012,
+  "dependencies": {
+    "scikit-learn": "1.10.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}
